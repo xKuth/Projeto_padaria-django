@@ -1,68 +1,86 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    {% extends 'html/bases.html' %}
-    {% load static %}
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{% static 'css/mobile.css'  %}" alt="css_max768">
-    <link rel="stylesheet" href="{% static 'css/desktop.css' %}" type="text/css" alt="css_max1300">
-    <title>Interprise</title>
+{% extends 'html/bases.html' %}
+{% load static %}
 
-</head>
-<body>
-    {% block header %}
-    <main>
-        <nav class="navbar navbar-light bg-light" id="nav-enterprise">
-            <div class="container">
-                <img src="{% static '/imgs/logo_loja.png' %}" alt="">
-                <h2>Jose esquina</h2>
-                <ul class="nav-bar-select">
-                    <li class="list-inter" id="nav_not_vertical"><a class="a-inter" href="">LANÇAMENTOS</a></li>
-                    <li class="list-inter"><a class="a-inter" href="">TODOS</a></li>
-                    <li class="list-inter"><a class="a-inter" href="">FILTRAR</a></li>
-                </ul>
+{% block title %}Padoca - José Esquina{% endblock title %}
+
+{% block content %}
+<main class="enterprise-page">
+    <section class="subpage-banner">
+        <div class="container hero-animate">
+            <div class="padoca-brand justify-content-center mb-3">
+                <img src="{% static 'imgs/logo_loja.png' %}" alt="Logo da Padoca">
+                <span class="padoca-brand-name">José Esquina</span>
             </div>
-        </nav>
-        <section class="section_enterprise">
-            <h2 style="padding-bottom: 1%;">Filtragem:</h2>
-            <div class="content_products">
-                <a href="" style="text-decoration: none;color: black;" class="ref_item_product">
-                    <div class="itens-img">
-                        <img src="{% static '/imgs/test_img_inter.png' %}" alt="" class="enterprise_product_img"><h3>pão de queijo</h3>
-                    </div>
-                </a>
+            <h1>Produtos da loja</h1>
+            <p>Confira os produtos preparados com carinho pela nossa equipe.</p>
+        </div>
+    </section>
 
-                <a href="" style="text-decoration: none;color: black;" class="ref_item_product">
-                    <div class="itens-img">
-                        <img src="{% static '/imgs/test_img_inter.png' %}" alt="" class="enterprise_product_img"><h3>pão de queijo</h3>
-                    </div>
-                </a>
-
-                <a href="" style="text-decoration: none;color: black;" class="ref_item_product">
-                    <div class="itens-img">
-                        <img src="{% static '/imgs/test_img_inter.png' %}" alt="" class="enterprise_product_img"><h3>pão de queijo</h3>
-                    </div>
-                </a>
-
-                <a href="" style="text-decoration: none;color: black;" class="ref_item_product">
-                    <div class="itens-img">
-                        <img src="{% static '/imgs/test_img_inter.png' %}" alt="" class="enterprise_product_img"><h3>pão de queijo</h3>
-                    </div>
-                </a>
-
-                <a href="" style="text-decoration: none;color: black;" class="ref_item_product">
-                    <div class="itens-img">
-                        <img src="{% static '/imgs/test_img_inter.png' %}" alt="" class="enterprise_product_img"><h3>pão de queijo</h3>
-                    </div>
-                </a>
-                
+    <section class="subpage-body" id="produtos">
+        <div class="container">
+            <div class="text-center mx-auto mb-5 reveal" style="max-width: 560px;">
+                <span class="section-tag">Fresquinhos para você</span>
+                <h2 class="display-6 mb-2">Nosso cardápio</h2>
+                <p class="text-muted mb-0">Conheça alguns dos produtos da loja José Esquina.</p>
             </div>
-        </section>
-    </main>
 
-    {% endblock header %}
-    {% block footer %}{% endblock footer %}
-</body>
-</html>
+            <div class="row g-4 enterprise-product-grid">
+                <div class="col-6 col-md-4 col-lg-3 reveal">
+                    <article class="menu-card">
+                        <div class="menu-card-media">
+                            <img src="{% static 'imgs/test_img_inter.png' %}" alt="Pão de queijo da loja José Esquina">
+                        </div>
+                        <div class="menu-card-body">
+                            <h4>Pão de queijo</h4>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3 reveal">
+                    <article class="menu-card">
+                        <div class="menu-card-media">
+                            <img src="{% static 'imgs/croassant.png' %}" alt="Croissant da loja José Esquina">
+                        </div>
+                        <div class="menu-card-body">
+                            <h4>Croissant</h4>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3 reveal">
+                    <article class="menu-card">
+                        <div class="menu-card-media">
+                            <img src="{% static 'imgs/pao.png' %}" alt="Pão artesanal da loja José Esquina">
+                        </div>
+                        <div class="menu-card-body">
+                            <h4>Pão artesanal</h4>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3 reveal">
+                    <article class="menu-card">
+                        <div class="menu-card-media">
+                            <img src="{% static 'imgs/bolo.png' %}" alt="Bolo da loja José Esquina">
+                        </div>
+                        <div class="menu-card-body">
+                            <h4>Bolo caseiro</h4>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3 reveal">
+                    <article class="menu-card">
+                        <div class="menu-card-media">
+                            <img src="{% static 'imgs/brownie.png' %}" alt="Brownie da loja José Esquina">
+                        </div>
+                        <div class="menu-card-body">
+                            <h4>Brownie</h4>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock content %}
