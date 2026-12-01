@@ -30,4 +30,9 @@ class RegisterForm(UserCreationForm):
         if password1 and password2 and password1 != password2:
             raise ValidationError('As senhas não coincidem.')
         return password2
-
+    
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['username'].error_messages["unique"] = (
+            "NOME DE USUARIO JA ESTÁ EM USO!"
+        )
