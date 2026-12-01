@@ -11,7 +11,7 @@ class LoginForms(forms.Form):
         attrs={'class': 'form-control', 'placeholder':'Digite o nome de úsuario:'}))
     password_form = forms.CharField(widget=forms.PasswordInput(
         attrs={'class': 'form-control', 'placeholder':'Digite a senha de úsuario:'}))
-    
+
 class RegisterForm(UserCreationForm):
 
     username = forms.CharField(min_length=5, max_length=20, widget=forms.TextInput(
@@ -20,6 +20,7 @@ class RegisterForm(UserCreationForm):
         attrs={'class': 'form-control', 'placeholder':'Digite uma senha valida:'}))
     password2 = forms.CharField(min_length=8, max_length=64, widget=forms.PasswordInput(
         attrs={'class': 'form-control', 'placeholder':'Repita sua senha:'}))
+    
     class Meta:
         model = User
         fields = ['username', 'password1', 'password2']
@@ -33,6 +34,7 @@ class RegisterForm(UserCreationForm):
     
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields['username'].label = "Nome de úsuario:"
         self.fields['username'].error_messages["unique"] = (
             "NOME DE USUARIO JA ESTÁ EM USO!"
         )
