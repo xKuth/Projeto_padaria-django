@@ -90,6 +90,8 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+CSRF_FAILURE_VIEW = 'users.views.erro_403_redirect'
+
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.1/topics/i18n/

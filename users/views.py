@@ -4,8 +4,11 @@ from django.contrib.auth.models import User
 from django.shortcuts import redirect
 from .forms import LoginForms, RegisterForm
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 
 # Create your views here.
+def erro_403_redirect(request, reason=""):
+    return redirect('pagina001')
 
 def logonP(request):
     form = LoginForms()
