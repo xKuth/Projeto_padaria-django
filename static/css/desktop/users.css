@@ -1,0 +1,21 @@
+/* Auth pages compatibility (users app) */
+.section_login {
+    padding: 5rem 1.25rem;
+    background: linear-gradient(rgba(18, 14, 12, 0.75), rgba(18, 14, 12, 0.75)), url('../../imgs/login_page.png') center center no-repeat;
+    background-size: cover;
+    min-height: 75vh;
+}
+
+section#bg_register {
+    background: linear-gradient(rgba(18, 14, 12, 0.75), rgba(18, 14, 12, 0.75)), url('../../imgs/register_page.png') center center no-repeat;
+    background-size: cover;
+}
+
+div.mb-3 > label {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+div#emailHelp {
+    color: rgba(255, 255, 255, 0.8);
+}

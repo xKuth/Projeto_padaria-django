@@ -32,11 +32,11 @@
                     <label for="Username" class="form-label">Senha:</label>
                     {{ form.password1 }}
                     <div id="emailHelp" class="form-text">Dígite uma senha que contenha:<br>
-                        <ul>
-                            <li>Possua pelo menos 1 letra maiúscula</li>
-                            <li>Possua pelo menos 1 caracter especial ex:(@,#,$,%)</li>
-                            <li>Possua mais de 8 carácteres</li>
-                            <li>Não ultilize numeros em sequencia como:(1234)</li>
+                        <ul class="list-required">
+                            <li id="min-upper">Possua pelo menos 1 letra maiúscula</li>
+                            <li id="min-especial">Possua pelo menos 1 caracter especial ex:(@,#,$,%)</li>
+                            <li id="min-caracter">Possua mais de 8 carácteres</li>
+                            <li id="no-sequence">Não ultilize numeros em sequencia como:(1234)</li>
                         </ul>
                     </div>
                     <br>

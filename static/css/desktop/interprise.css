@@ -1,0 +1,5 @@
+/* Enterprise product cards */
+.enterprise-page .menu-card-body {
+    min-height: 100px;
+    justify-content: center;
+}
