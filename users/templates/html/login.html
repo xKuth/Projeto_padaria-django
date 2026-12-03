@@ -19,10 +19,9 @@
                     {% csrf_token %}
                     <label for="Username" class="form-label">Úsuario:</label>
                     {{ formu.user_form }}
-                    <div id="emailHelp" class="form-text">Dígite o nome do úsuario:</div>
+                    <br>
                     <label for="Password" class="form-label">Senha:</label>
                     {{ formu.password_form }}
-                    <div id="emailHelp" class="form-text">Dígite a senha do úsuario:</div>
                     <br>
                     <button type="submit" class="btn btn-primary">Submit</button>
                 </div>
