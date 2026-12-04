@@ -36,3 +36,22 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 });
+
+// Fuction regex for register.html (app users) requirements password
+const input_password = document.getElementById('Username')
+
+input_password.addEventListener('input', () => {
+    const total = input_password.value
+    const elements_regex = [ 
+        { element: document.getElementById('min-caracter'), RegExp: /.{8,}/ },
+    ]
+    
+    elements_regex.forEach(req => {
+        const passou = req.RegExp.test(total)
+        
+        if(passou){
+            req.element.classList.add('valid')
+        }
+    })
+
+})

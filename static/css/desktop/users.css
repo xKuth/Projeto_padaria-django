@@ -19,3 +19,7 @@ div.mb-3 > label {
 div#emailHelp {
     color: rgba(255, 255, 255, 0.8);
 }
+/* if requirements on register form true*/
+li.valid{
+    color: green;
+}
