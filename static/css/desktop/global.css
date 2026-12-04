@@ -3,6 +3,7 @@
 @import url("clients.css");
 @import url("interprise.css");
 @import url("users.css");
+@import url("global.css");
 
 :root {
     --bg-cream: #faf6f0;
