@@ -43,7 +43,10 @@ const input_password = document.getElementById('Username')
 input_password.addEventListener('input', () => {
     const total = input_password.value
     const elements_regex = [ 
+        { element: document.getElementById('min-upper'), RegExp: /[A-Z]/ },
+        { element: document.getElementById('min-especial'), RegExp: /[^a-zA-z0-9]/ },
         { element: document.getElementById('min-caracter'), RegExp: /.{8,}/ },
+        { element: document.getElementById('no-sequence'), RegExp: /.{8,}/ },
     ]
     
     elements_regex.forEach(req => {
@@ -51,6 +54,8 @@ input_password.addEventListener('input', () => {
         
         if(passou){
             req.element.classList.add('valid')
+        }else{
+            req.element.classList.remove('valid')
         }
     })
 
