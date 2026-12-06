@@ -46,7 +46,7 @@ input_password.addEventListener('input', () => {
         { element: document.getElementById('min-upper'), RegExp: /[A-Z]/ },
         { element: document.getElementById('min-especial'), RegExp: /[^a-zA-z0-9]/ },
         { element: document.getElementById('min-caracter'), RegExp: /.{8,}/ },
-        { element: document.getElementById('no-sequence'), RegExp: /.{8,}/ },
+        { element: document.getElementById('no-sequence'), RegExp: /(\w+?)\1+/ },
     ]
     
     elements_regex.forEach(req => {
