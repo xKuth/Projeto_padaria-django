@@ -46,24 +46,25 @@ input_password.addEventListener('input', () => {
         { element: document.getElementById('min-upper'), RegExp: /[A-Z]/ },
         { element: document.getElementById('min-especial'), RegExp: /[^a-zA-z0-9]/ },
         { element: document.getElementById('min-caracter'), RegExp: /.{8,}/ },
-        { element: document.getElementById('no-sequence'), RegExp: /(\w+?)\1+/ },
+        { element: document.getElementById('no-sequence'), RegExp: /^(?!.*(.)\1\1)[\s\S]*$/ },
     ]
     function sequence_number(input_password){
         let growing = true
         let decending = true
         if (input_password.length < 2 || elements_regex[3].test(true)) return false
         for (let i = 1; i < input_password.length ; i++){
-            
         }
     }
-
     elements_regex.forEach(req => {
         const passou = req.RegExp.test(total)
-        
+
         if(passou){
             req.element.classList.add('valid')
+            
+        
         }else{
             req.element.classList.remove('valid')
+     
         }
     })
 
