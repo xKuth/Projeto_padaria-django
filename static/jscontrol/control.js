@@ -55,10 +55,11 @@ input_password.addEventListener('input', () => {
         for (let i = 1; i < input_password.length ; i++){
         }
     }
+    
     elements_regex.forEach(req => {
         const passou = req.RegExp.test(total)
 
-        if(passou){
+        if(passou && passou.length != 1){
             req.element.classList.add('valid')
             
         
