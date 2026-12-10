@@ -48,21 +48,33 @@ input_password.addEventListener('input', () => {
         { element: document.getElementById('min-caracter'), RegExp: /.{8,}/ },
         { element: document.getElementById('no-sequence'), RegExp: /^(?!.*(.)\1\1)[\s\S]*$/ },
     ]
-    function sequence_number(input_password){
-        let growing = true
-        let decending = true
-        if (input_password.length < 2 || elements_regex[3].test(true)) return false
-        for (let i = 1; i < input_password.length ; i++){
+    // Take password weak as abc, 123 and reverse, and add class valid for requirements on register.html
+    function temSequencia(str) {
+        tamanho = 3
+        let crescente = 1;
+        let decrescente = 1;
+        // calculates the code caracter number and number sequence 
+        for (let i = 1; i < str.length; i++) {
+            const diff = str.charCodeAt(i) - str.charCodeAt(i - 1)
+            crescente = (diff === 1) ? crescente + 1 : 1;
+            decrescente = (diff === -1) ? decrescente + 1 : 1;
+            if (crescente >= tamanho || decrescente >= tamanho) return true
         }
+            return false;
     }
     
+    // add class valid on requirements regex on register.html
     elements_regex.forEach(req => {
         const passou = req.RegExp.test(total)
-
-        if(passou && passou.length != 1){
-            req.element.classList.add('valid')
-            
         
+        sequence = temSequencia(total)
+        console.log(sequence)
+
+        if(passou && passou.length != 1 ){
+            req.element.classList.add('valid')
+            if (sequence){
+                req.element.classList.remove('valid')
+            }
         }else{
             req.element.classList.remove('valid')
      
