@@ -39,6 +39,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Fuction regex for register.html (app users) requirements password
 const input_password = document.getElementById('Username')
+const button_requi = document.getElementById('requi_complete')
+console.log(button_requi)
 
 input_password.addEventListener('input', () => {
     const total = input_password.value
@@ -68,7 +70,6 @@ input_password.addEventListener('input', () => {
         const passou = req.RegExp.test(total)
         
         sequence = temSequencia(total)
-        console.log(sequence)
 
         if(passou && passou.length != 1 ){
             req.element.classList.add('valid')
@@ -78,6 +79,11 @@ input_password.addEventListener('input', () => {
         }else{
             req.element.classList.remove('valid')
      
+        }
+        // condition for requirements on password accepts
+        if (total.length > 8){
+            console.log('passou')
+            button_requi.style.backgroundColor = "green";
         }
     })
 
